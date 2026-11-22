@@ -1,0 +1,10 @@
+tasks
+
+*[0] Reduzir o acoplamento em aethrix.js
+    Aethrix {
+        this.keyMapping
+        this.eventMapping
+        this.mouseTarget
+    }
+    # Remover propriedades e centralizar responsabilidades
+    ! Concluído em 22/11/2026 às 19:38

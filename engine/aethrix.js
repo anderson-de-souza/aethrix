@@ -8,73 +8,57 @@ class Aethrix {
         eventMapping = {},
         mouseTarget = window
     } = {}) {
-
-        this.keyMapping = { ...keyMapping }
-        this.eventMapping = { ...eventMapping }
-
-        this.mouseTarget = mouseTarget
-
-        this.initKeyboard()
-        this.initMouse()
-    }
-
-    initKeyboard() {
-        this.keyboardInputHandler = new KeyboardInputHandler(
-            this.keyMapping
-        )
-
+        
+        this.keyboardInputHandler = new KeyboardInputHandler({ ...keyMapping })
         this.keyboardInputHandler.register()
-    }
-
-    initMouse() {
-        this.mouseInputHandler = new MouseInputHandler(
-            this.eventMapping
-        )
-
+        
+        this.mouseTarget = mouseTarget
+        this.mouseInputHandler = new MouseInputHandler({ ...eventMapping })
         this.mouseInputHandler.register(this.mouseTarget)
+        
     }
-
+    
     mapKey(key, action) {
-        this.keyMapping[key] = action
+        this.keyboardInputHandler.keyMapping[key] = action
         return this
     }
 
     mapKeys(mapping) {
-        Object.assign(this.keyMapping, mapping)
+        Object.assign(this.keyboardInputHandler.keyMapping, mapping)
         return this
     }
 
     unmapKey(key) {
-        delete this.keyMapping[key]
+        delete this.keyboardInputHandler.keyMapping[key]
         return this
     }
 
     mapEvent(event, action) {
-        this.eventMapping[event] = action
+        this.mouseInputHandler.eventMapping[event] = action
         return this
     }
 
     mapEvents(mapping) {
-        Object.assign(this.eventMapping, mapping)
+        Object.assign(this.mouseInputHandler.eventMapping, mapping)
         return this
     }
 
     unmapEvent(event) {
-        delete this.eventMapping[event]
+        delete this.mouseInputHandler.eventMapping[event]
         return this
     }
 
     clearKeyMapping() {
-        for (const key of Object.keys(this.keyMapping)) {
-            delete this.keyMapping[key]
+        for (const key of Object.keys(this.keyboardInputHandler.keyMapping)) {
+            delete this.keyboardInputHandler.keyMapping[key]
         }
 
         return this
     }
 
     clearEventMapping() {
-        for (const event of Object.keys(this.eventMapping)) {
-            delete this.eventMapping[event]
+        for (const event of Object.keys(this.mouseInputHandler.eventMapping)) {
+            delete this.mouseInputHandler.eventMapping[event]
         }
 
         return this
@@ -82,8 +66,11 @@ class Aethrix {
 
     destroy() {
         this.keyboardInputHandler?.unregister()
+        this.keyboardInputHandler = null
         this.mouseInputHandler?.unregister(this.mouseTarget)
+        this.mouseInputHandler = null
     }
+    
 }
 
 export default Aethrix
