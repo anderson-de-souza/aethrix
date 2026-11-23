@@ -2,8 +2,12 @@
 import Vector from '@math/vector.js'
 
 class Shape {
+    
+    static ID = 0
 
     constructor() {
+        
+        this.id = Shape.ID++
 
         this.x = 0
         this.y = 0

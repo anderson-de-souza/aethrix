@@ -4,16 +4,16 @@ class ViewRenderer {
 
     constructor(context) {
         this.context = context
-        this.viewSet = new Set()
+        this.viewMap = new Map()
         this.clearFrame = true
     }
     
     addView(view) {
-        this.viewSet.add(view)
+        this.viewMap.set(view.shape.id, view)
     }
     
     removeView(view) {
-        this.viewSet.delete(view)
+        this.viewMap.delete(view.shape.id)
     }
     
     run() {
@@ -22,8 +22,8 @@ class ViewRenderer {
             this.clearContext()
         }
 
-        for (let view of this.viewSet) {
-            view.draw()
+        for (let view of this.viewMap.values()) {
+            view.draw(this.context)
         }
 
     }

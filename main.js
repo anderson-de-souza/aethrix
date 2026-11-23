@@ -52,7 +52,7 @@ p0.setCenter(new Vector(
 
 p0.updateGeometry()
 
-vr.addView(new View(context, p0))
+vr.addView(new View(p0))
 
 console.log(p0.vertices)
 
@@ -167,11 +167,11 @@ console.groupEnd()
 
 /* RENDERING */
 
-vr.addView(new View(context, p1))
-vr.addView(new View(context, p2))
+vr.addView(new View(p1))
+vr.addView(new View(p2))
 
-vr.addView(new View(context, p3))
-vr.addView(new View(context, p4))
+vr.addView(new View(p3))
+vr.addView(new View(p4))
 
 vr.run()
 

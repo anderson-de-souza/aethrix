@@ -1,13 +1,20 @@
+import Polygon from '@geometry/polygon.js'
+import ViewRenderer from '@rendering/viewrenderer.js'
 import KeyboardInputHandler from '@event/keyboardinputhandler.js'
 import MouseInputHandler from '@event/mouseinputhandler.js'
 
 class Aethrix {
 
     constructor({
+        renderer = new ViewRenderer(),
         keyMapping = {},
         eventMapping = {},
         mouseTarget = window
     } = {}) {
+        
+        this.allShapes = new Set()
+        
+        this.renderer = renderer
         
         this.keyboardInputHandler = new KeyboardInputHandler({ ...keyMapping })
         this.keyboardInputHandler.register()
@@ -16,6 +23,24 @@ class Aethrix {
         this.mouseInputHandler = new MouseInputHandler({ ...eventMapping })
         this.mouseInputHandler.register(this.mouseTarget)
         
+    }
+    
+    createShape(radius = 0, edgeCount = 3) {
+        
+        if (radius < 0 && edgeCount < 3) {
+            throw new Error('fell into: (radius < 0 && edgeCount < 3)')
+        }
+        
+        let shape = new Polygon(radius, edgeCount)
+        this.allShapes.add(shape)
+        return shape
+        
+    }
+    
+    createView(shape) {
+        let view = new View(shape)
+        this.renderer.addView(view)
+        return view
     }
     
     mapKey(key, action) {

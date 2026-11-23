@@ -9,28 +9,24 @@ class View {
         lineWidth: 1
     }
 
-    context
-    shape
-
-    constructor(context, shape = new Polygon(50, 4)) {
-        this.context = context
+    constructor(shape = new Polygon(50, 4)) {
         this.shape = shape
     }
 
-    draw() {
+    draw(context) {
 
         if (this.style.visible) {
 
             if (this.style.filled) {
 
-                this.context.fillStyle = this.style.color
-                this.context.fill(this.shape.drawingPath)
+                context.fillStyle = this.style.color
+                context.fill(this.shape.drawingPath)
 
             } else {
 
-                this.context.strokeStyle = this.style.color
-                this.context.lineWidth = this.style.lineWidth
-                this.context.stroke(this.shape.drawingPath)
+                context.strokeStyle = this.style.color
+                context.lineWidth = this.style.lineWidth
+                context.stroke(this.shape.drawingPath)
                 
             }
         }
