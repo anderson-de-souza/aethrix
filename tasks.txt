@@ -18,3 +18,8 @@ tasks
     }
     # Adicionar e centralizar a criação dos shapes e das views
     ! Concluído em 22/11/2026 às 10:08
+    
+*[2] Implementar a grade espacial, o mapa de colisão das formas e
+    por fim o detector de colisão
+    # Criar api de detecção de colisão
+    ! Concluído em 02/12/2026 às 23:10
